@@ -98,6 +98,10 @@ html{scroll-behavior:smooth}
 .hero .bg{position:absolute;inset:0;z-index:-2}
 .hero .bg img{width:100%;height:100%;object-fit:cover;object-position:70% 30%;animation:kb 22s ease-out forwards;transform-origin:70% 40%}
 @keyframes kb{from{transform:scale(1.14)}to{transform:scale(1)}}
+.hero .bg .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.hero .bg .sl.on{opacity:1}
+.hero .bg .sl img{animation:none}
+.hero .bg .sl.on img{animation:kb 9s ease-out forwards}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,30,19,.92) 0%,rgba(10,30,19,.72) 45%,rgba(10,30,19,.15) 100%)}
 .hero .wrap{padding-top:80px;padding-bottom:84px;min-height:min(70vh,620px);justify-content:center}
 .hero h1{font-size:clamp(34px,5.2vw,64px);max-width:700px}
@@ -140,6 +144,21 @@ html{scroll-behavior:smooth}
 .phone .snd{position:absolute;right:12px;bottom:12px;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:rgba(0,0,0,.55);color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
 .slogan{margin:40px auto 0;text-align:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(24px,3.4vw,38px);line-height:1.2;max-width:760px}
 .slogan span{color:var(--mint)}
+.echt{display:flex;gap:32px;align-items:center;justify-content:center;flex-wrap:wrap}
+.echt .fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;flex:1 1 420px;max-width:560px}
+.echt .fotos img{width:100%;aspect-ratio:6/7;object-fit:cover;border-radius:18px;display:block}
+.echt .fotos img:nth-child(2){transform:translateY(22px)}
+.ig{display:inline-flex;align-items:center;gap:10px;margin-top:28px;min-height:52px;padding:0 22px;border-radius:999px;background:#fff;color:var(--ink);font-weight:700;text-decoration:none}
+.ig:hover{background:var(--lt)}
+.echt .side{flex:1 1 300px;max-width:420px}
+.echt .side p{color:var(--lt);font-size:18px;line-height:1.55;margin:0 0 14px}
+/* Presse */
+.presse{background:#F4EFE4;border-bottom:1px solid var(--line)}
+.presse .wrap{display:flex;align-items:center;justify-content:center;gap:12px 18px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px;text-align:center}
+.presse .lbl{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.presse .zt{font-family:Georgia,'Times New Roman',serif;font-size:20px;font-weight:700;color:var(--ink)}
+.presse a{color:var(--g);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){.echt .fotos img:nth-child(2){transform:none}.presse .zt{font-size:18px}}
 
 /* Foto vorab (WhatsApp-Szene) */
 .vorab .wrap{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
@@ -177,7 +196,7 @@ html{scroll-behavior:smooth}
 /* Wer liefert */
 .wer{background:var(--bg2)}
 .wer .wrap{display:flex;flex-wrap:wrap;gap:40px;align-items:center}
-.wer img{flex:1 1 340px;max-width:520px;width:100%;border-radius:24px;aspect-ratio:3/2;object-fit:cover}
+.wer img{flex:1 1 340px;max-width:440px;width:100%;border-radius:24px;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
 .wer .txt{flex:1 1 340px}.wer p{color:var(--mut);font-size:18px;line-height:1.6;margin:0 0 14px}
 .wer ul{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-direction:column;gap:10px;font-weight:600}
 .wer li::before{content:"✓";color:var(--g);margin-right:10px;font-weight:800}
@@ -218,16 +237,23 @@ html{scroll-behavior:smooth}
 </div></header>
 
 <div class="hero">
-<div class="bg"><picture><source media="(max-width:760px)" srcset="media/hero-m.webp"><img src="media/hero.webp" alt="Mann trägt eine frische Nordmanntanne über der Schulter" fetchpriority="high"></picture></div>
+<div class="bg"><picture class="sl on"><source media="(max-width:760px)" srcset="media/hero1-m.webp"><img src="media/hero1.webp" alt="Frederic Bochmann mit Sonnenbrille am Tannenbote-Sprinter" fetchpriority="high"></picture><picture class="sl"><source media="(max-width:760px)" srcset="media/hero2-m.webp"><img src="media/hero2.webp" alt="Frederic mit Axt auf der Nordmanntannen-Plantage" decoding="async"></picture><picture class="sl"><source media="(max-width:760px)" srcset="media/hero3-m.webp"><img src="media/hero3.webp" alt="Der Tannenbote-Sprinter mit Plakat „Treppe rauf, Tanne rein.“" decoding="async"></picture><picture class="sl"><source media="(max-width:760px)" srcset="media/hero4-m.webp"><img src="media/hero4.webp" alt="Frederic trägt eine eingenetzte Nordmanntanne zum Sprinter" decoding="async"></picture></div>
 <canvas id="snow" aria-hidden="true"></canvas>
 <div class="wrap">
-<span class="kicker fade" style="animation-delay:.05s">Zwickau &amp; Umgebung · ab 5. Dezember</span>
+<span class="kicker fade" style="animation-delay:.05s">Zwickau &amp; Umgebung · <span id="next">Lieferung bis 20. Dezember</span></span>
 <h1 id="h1">Dein Weihnachtsbaum. <em>Bis ins Wohnzimmer.</em></h1>
 <p class="fade" style="animation-delay:.5s">Nordmanntanne von Hand ausgesucht, Foto vorab per WhatsApp, hochgetragen in jede Etage. <b style="color:#fff">Baum ab 39 € + 29 € Lieferung bis ins Wohnzimmer.</b></p>
 <div class="row fade" style="animation-delay:.7s">
 <a class="btn btn-c" href="#reservieren">Jetzt Liefertermin sichern</a>
 <a class="btn btn-wa" href="#reservieren" data-wa="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.2Z"/></svg>Per WhatsApp</a>
 </div>
+</div></div>
+
+<div class="presse"><div class="wrap">
+<span class="lbl">Aus der Zeitung</span>
+<span class="zt">Freie Presse</span>
+<span>„Zwickau: Weihnachtsbaumlieferung ins Wohnzimmer“ · 4. Dez. 2026</span>
+<a href="https://www.freiepresse.de/zwickau/zwickau/zwickau-weihnachtsbaumlieferung-ins-wohnzimmer-artikel14506940" target="_blank" rel="noopener">Artikel lesen</a>
 </div></div>
 
 <section class="order" id="reservieren"><div class="wrap">
@@ -299,13 +325,19 @@ html{scroll-behavior:smooth}
 </div></section>
 
 <section class="vids"><div class="wrap">
-<h2 class="rv">Kennst du das?</h2>
-<p class="sub rv d1">Baum ins Auto quetschen, durchs Treppenhaus schleppen, Nadeln bis Ostern im Teppich. Das übernehmen wir.</p>
-<div class="vrow">
-<div class="phone rv"><video src="media/januar.mp4" poster="media/januar.jpg" muted loop playsinline preload="metadata" aria-label="Kurzvideo: Mann trägt im Januar den nadelnden Baum durchs Treppenhaus"></video><button class="snd" type="button">🔊 Ton an</button></div>
-<div class="phone rv d1"><video src="media/ruecksitz.mp4" poster="media/ruecksitz.jpg" muted loop playsinline preload="metadata" aria-label="Kurzvideo: Baum passt nicht ins Auto"></video><button class="snd" type="button">🔊 Ton an</button></div>
+<h2 class="rv">Echt. Von der Plantage bis zu dir.</h2>
+<p class="sub rv d1">Kein Lager, kein Callcenter. Ich suche deinen Baum selbst aus, lade ihn in den Sprinter und trage ihn dir in die Wohnung.</p>
+<div class="echt">
+<div class="phone rv"><video src="media/reel.mp4" poster="media/reel.jpg" muted loop playsinline preload="metadata" aria-label="Video: Frederic auf der Plantage mit Axt und Nordmanntannen"></video></div>
+<div class="side">
+<div class="fotos rv d1">
+<img src="media/echt1.webp" alt="Frederic trägt eine Nordmanntanne zum Sprinter" loading="lazy">
+<img src="media/echt2.webp" alt="Frederic trägt eine Tanne auf der Schulter zum Sprinter" loading="lazy">
+<img src="media/echt3.webp" alt="Frederic trägt eine Tanne auf der Schulter" loading="lazy">
 </div>
-<p class="ki">Szenen mit KI erstellt.</p>
+<a class="ig rv d2" href="https://instagram.com/tannenbotezwickau" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Mehr auf Instagram: @tannenbotezwickau</a>
+</div>
+</div>
 <p class="slogan rv">„Treppe rauf, Tanne rein – <span>so soll Weihnachten sein.</span>“</p>
 </div></section>
 
@@ -326,10 +358,10 @@ html{scroll-behavior:smooth}
 </div></section>
 
 <section class="wer"><div class="wrap">
-<img class="rv" src="media/wz2.webp" alt="Geschmückte Nordmanntanne mit Lichterkette im Wohnzimmer" loading="lazy">
+<img class="rv" src="media/frederic.webp" alt="Frederic Bochmann neben eingenetzten Nordmanntannen am Sprinter" loading="lazy">
 <div class="txt">
 <h2 class="rv">Wer bringt dir den Baum?</h2>
-<p class="rv d1">Frederic Bochmann von Bochmann Dienstleistungen, ein kleiner Betrieb aus Zwickau. Du schreibst nicht mit einem Callcenter, sondern direkt mit uns per WhatsApp.</p>
+<p class="rv d1">Ich bin Frederic Bochmann von Bochmann Dienstleistungen, ein kleiner Betrieb aus Zwickau. Du schreibst nicht mit einem Callcenter, sondern direkt mit mir per WhatsApp. Die Freie Presse hat am 4. Dezember über uns berichtet.</p>
 <ul class="rv d2"><li>Reservieren kostet nichts</li><li>Bezahlt wird erst, wenn dein Termin steht</li><li>Persönlich erreichbar: 0152 54190819</li></ul>
 </div>
 </div></section>
@@ -345,7 +377,7 @@ html{scroll-behavior:smooth}
 </div></section>
 
 <footer><div class="wrap">
-<span>Tannenbote Zwickau · ein Service von Bochmann Dienstleistungen · Karl-Kippenhahn-Straße 17, 08058 Zwickau<br><small style="opacity:.75">Fotos: Pexels (Symbolbilder). Videos: Szenen mit KI erstellt.</small></span>
+<span>Tannenbote Zwickau · ein Service von Bochmann Dienstleistungen · Karl-Kippenhahn-Straße 17, 08058 Zwickau<br><small style="opacity:.75">Beispielfotos im WhatsApp-Chat: Pexels.</small></span>
 <span><a href="https://instagram.com/tannenbotezwickau" target="_blank" rel="noopener">Instagram</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="widerruf.html">Widerruf</a></span>
 </div></footer>
 
@@ -364,6 +396,9 @@ html{scroll-behavior:smooth}
     txt.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){host.appendChild(document.createTextNode(w));return;}
       var s=document.createElement('span');s.className='w';s.textContent=w;s.style.animationDelay=(.15+i++*.06)+'s';host.appendChild(s);});
     if(em)frag.appendChild(host);h.replaceChild(frag,n);});}
+  // Header-Diashow
+  var sl=[].slice.call(document.querySelectorAll('.hero .sl')),si=0;
+  if(sl.length>1&&!RM)setInterval(function(){if(document.hidden)return;sl[si].classList.remove('on');si=(si+1)%sl.length;sl[si].classList.add('on');},5000);
   // Reveal beim Scrollen
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15,rootMargin:'0px 0px -40px 0px'});
   document.querySelectorAll('.rv').forEach(function(el){RM?el.classList.add('in'):io.observe(el);});
@@ -371,8 +406,8 @@ html{scroll-behavior:smooth}
   var vids=[].slice.call(document.querySelectorAll('.phone video'));
   var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();});},{threshold:.4});
   vids.forEach(function(v){if(!RM)vo.observe(v);
-    var b=v.parentNode.querySelector('.snd');
-    b.addEventListener('click',function(){var on=v.muted;vids.forEach(function(o){o.muted=true;o.parentNode.querySelector('.snd').textContent='🔊 Ton an';});
+    var b=v.parentNode.querySelector('.snd');if(!b)return;
+    b.addEventListener('click',function(){var on=v.muted;vids.forEach(function(o){o.muted=true;var x=o.parentNode.querySelector('.snd');if(x)x.textContent='🔊 Ton an';});
       v.muted=!on;if(on){v.currentTime=0;v.play();b.textContent='🔇 Ton aus';}});});
   // WhatsApp-Szene nacheinander einblenden
   var chat=document.getElementById('chat');
@@ -423,6 +458,8 @@ html{scroll-behavior:smooth}
   var terms=[].slice.call(form.querySelectorAll('input[name=termin]')),open=null;
   terms.forEach(function(t){if(t.dataset.dl<ymd){t.disabled=true;t.checked=false;t.nextElementSibling.querySelector('.s').textContent='Bestellschluss vorbei';}else if(!open)open=t;});
   if(!form.querySelector('input[name=termin]:checked')&&open)open.checked=true;
+  var nx=document.getElementById('next');
+  if(nx&&open&&open.id!=='t-woche')nx.textContent='nächste Lieferung '+open.value.replace('Sa/So ','')+' · '+open.nextElementSibling.querySelector('.s').textContent.replace('Bestellschluss','bestellen bis');
   if(!open){var b=document.getElementById('send');b.disabled=true;b.textContent='Saison ausgebucht';}
   form.addEventListener('change',calc);calc();
   document.getElementById('wa-send').addEventListener('click',function(){
