@@ -68,6 +68,19 @@ h2{margin:0 0 28px;font-weight:700;font-size:clamp(28px,4vw,44px)}
 .small{margin:0;font-size:13px;line-height:1.5;color:#B8CABD}
 .ok{display:none;padding:18px;border-radius:14px;background:var(--g2)}
 .err{display:none;padding:14px 16px;border-radius:14px;background:#5A1E0B;color:#fff;font-size:14px;line-height:1.5}.err a{color:#FFD9C4}
+.km{margin-top:14px;padding:20px 22px;border:2px solid var(--line);border-radius:18px;background:#fff;display:flex;flex-direction:column;gap:12px}
+.km-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap}
+.km-h{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px}
+#km-out{font-size:16px;color:var(--mut)}#km-out b{color:var(--g);font-size:18px}#km-fee{margin-left:6px;font-weight:700;color:var(--g)}
+#km-out.up #km-fee{color:var(--cta)}
+#km{width:100%;height:32px;accent-color:var(--g);cursor:pointer;margin:0}
+.km-scale{position:relative;height:16px;margin:-6px 10px 0;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}.km-scale span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}.km-scale span:first-child{transform:none}.km-scale span:last-child{transform:translateX(-100%)}
+.km-tiers{display:flex;flex-wrap:wrap;gap:6px}.km-tiers span{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--bg2);color:var(--mut)}
+.km-tiers span.on{background:var(--sel);color:var(--g);font-weight:700;box-shadow:inset 0 0 0 1.5px var(--g)}
+.km-note{margin:0;font-size:14px;color:var(--mut);line-height:1.5}
+.km-plz{margin:0;font-size:14px;padding:10px 12px;border-radius:12px;background:#FFF4E5;color:#7A3E0F}
+.km-plz button{font:inherit;font-weight:700;color:var(--cta);background:none;border:0;padding:0;margin-left:6px;text-decoration:underline;cursor:pointer;min-height:24px}
+@media (max-width:600px){.km{padding:16px}.km-h{font-size:18px}}
 .opt input:disabled{cursor:not-allowed}.opt input:disabled+.box{opacity:.5}
 .btn:focus-visible,.cb button:focus-visible,.f input:focus-visible{outline:3px solid var(--cta);outline-offset:2px}
 .faq{max-width:820px}.faq div{border-bottom:1px solid #E3E8E2;padding:0 0 20px;margin-bottom:20px}.faq h3{margin:0 0 6px;font-size:18px}.faq p{margin:0;color:var(--mut);line-height:1.6}
@@ -285,7 +298,16 @@ html{scroll-behavior:smooth}
 <div class="cards" role="group" aria-labelledby="l-extras">
 <label class="opt"><input type="checkbox" name="aufstellen" value="ja (+10 €)" data-p="10" data-n="Aufstellen im Ständer"><span class="box"><span class="h" style="font-size:20px">Aufstellen im Ständer · +10 €</span><span class="s">Wir schneiden den Stamm frisch an, passen ihn an deinen Ständer an und stellen den Baum gerade auf.</span></span></label>
 <label class="opt"><input type="checkbox" name="abholung" value="ja (+19 €)" data-p="19" data-n="Abholung im Januar"><span class="box"><span class="h" style="font-size:20px">Abholung im Januar · +19 €</span><span class="s">Wir holen den Baum nach den Feiertagen aus der Wohnung ab.</span></span></label>
-<label class="opt"><input type="checkbox" name="entfernung" value="ja (+10 €)" data-p="10" data-n="Lieferung über 15 km"><span class="box"><span class="h" style="font-size:20px">Mehr als 15 km von Zwickau · +10 €</span><span class="s">Bis ca. 15 km um Zwickau liefern wir ohne Aufpreis. Wohnst du weiter weg, wähle das bitte an.</span></span></label>
+</div>
+
+<div class="km" id="km-box">
+  <div class="km-top"><label for="km" class="km-h">Wie weit wohnst du von Zwickau weg?</label><output id="km-out" for="km" aria-live="polite"><b id="km-val">bis 15 km</b> <span id="km-fee">Anfahrt inklusive</span></output></div>
+  <input type="range" id="km" min="0" max="50" step="5" value="0" aria-describedby="km-note">
+  <div class="km-scale" aria-hidden="true"><span style="left:0">0</span><span style="left:30%">15</span><span style="left:50%">25</span><span style="left:70%">35</span><span style="left:100%">50 km</span></div>
+  <div class="km-tiers" aria-hidden="true"><span>bis 15 km · inklusive</span><span>bis 25 km · +10 €</span><span>bis 35 km · +15 €</span><span>bis 50 km · +25 €</span></div>
+  <p class="km-note" id="km-note">Fahrstrecke ab Zwickau, ungefähr reicht. Zum Beispiel Werdau 10 · Crimmitschau, Glauchau 15 · Meerane 20 · Reichenbach 25 · Aue 30 · Chemnitz 45 km. <b>Weiter als 50 km liefern wir leider nicht.</b></p>
+  <p class="km-plz" id="km-plz" hidden></p>
+  <input type="hidden" name="entfernung" id="entfernung" value="bis 15 km (inklusive)">
 </div>
 
 <div class="lbl" id="l-st" style="font-size:14px">Dein Christbaumständer</div>
@@ -375,7 +397,7 @@ html{scroll-behavior:smooth}
 
 <section><div class="wrap faq">
 <h2>Häufige Fragen</h2>
-<div><h3>Wohin liefert ihr?</h3><p>In Zwickau und Umgebung bis ca. 15 km ohne Aufpreis. Weiter weg liefern wir für 10 € Aufpreis, wähl das einfach bei den Extras an.</p></div>
+<div><h3>Wohin liefert ihr?</h3><p>Bis ca. 15 km um Zwickau ist die Anfahrt inklusive. Bis 25 km kostet sie 10 €, bis 35 km 15 €, bis 50 km 25 €. Stell im Formular einfach den Entfernungs-Regler ein. Weiter als 50 km liefern wir leider nicht.</p></div>
 <div><h3>Ist die Reservierung schon verbindlich?</h3><p>Nein. Du bekommst einen Zahlungslink per WhatsApp. Erst mit der Zahlung ist dein Termin fest gebucht.</p></div>
 <div><h3>Was, wenn mir der Baum nicht gefällt?</h3><p>Du bekommst vorab ein Foto per WhatsApp. Gefällt dir der Baum nicht, schicken wir dir ein Foto von einem zweiten. Passt auch der nicht, bekommst du dein Geld komplett zurück.</p></div>
 <div><h3>Liefert ihr auch unter der Woche?</h3><p>Ja. Wähl einfach „Unter der Woche“ und schreib deinen Wunschtag dazu, auch abends. Den genauen Termin stimmen wir per WhatsApp ab.</p></div>
@@ -449,12 +471,33 @@ html{scroll-behavior:smooth}
 (function(){
   var form=document.getElementById('form');
   var LIEF=19;
+  var KMI=document.getElementById('km'),KMH=document.getElementById('entfernung');
+  var KM={km:function(){return +KMI.value;},fee:function(){var k=+KMI.value;return k<=15?0:k<=25?10:k<=35?15:25;}};
+  var PLZ=[[/^080(5|6)/,0],[/^08112/,5],[/^08107/,15],[/^08412/,10],[/^08451/,15],[/^08371/,15],[/^08393/,20],[/^08289/,20],[/^09350/,20],[/^08468/,25],[/^09337/,25],[/^08280/,30],[/^09212/,35],[/^04600/,35],[/^091/,45],[/^085/,45],[/^07(5|9)/,40]];
+  var kmTouched=false;
+  function kmShow(){var k=KM.km(),f=KM.fee(),o=document.getElementById('km-out');
+    document.getElementById('km-val').textContent=k<=15?'bis 15 km':'ca. '+k+' km';
+    document.getElementById('km-fee').textContent=f?'Anfahrt +'+f+' €':'Anfahrt inklusive';
+    o.classList.toggle('up',!!f);
+    var idx=k<=15?0:k<=25?1:k<=35?2:3;[].forEach.call(document.querySelectorAll('.km-tiers span'),function(sp,i){sp.classList.toggle('on',i===idx);});
+    KMH.value=(k<=15?'bis 15 km':'ca. '+k+' km')+(f?' (+'+f+' €)':' (inklusive)');}
+  KMI.addEventListener('input',function(){kmTouched=true;kmShow();calc();});
+  var plzIn=form.querySelector('input[name=plz_ort]'),plzBox=document.getElementById('km-plz');
+  function plzCheck(){var v=(plzIn.value.match(/\b\d{5}\b/)||[''])[0],hit=null;plzBox.hidden=true;if(!v)return;
+    PLZ.some(function(p){if(p[0].test(v)){hit=p[1];return true;}});
+    if(hit===null)return;
+    if(!kmTouched){KMI.value=hit;kmShow();calc();return;}
+    if(Math.abs(hit-KM.km())>=10){plzBox.innerHTML='Für '+v+' rechnen wir mit ca. '+hit+' km.<button type="button" id="km-fix">Übernehmen</button>';plzBox.hidden=false;
+      document.getElementById('km-fix').onclick=function(){KMI.value=hit;kmShow();calc();plzBox.hidden=true;};}}
+  if(plzIn){plzIn.addEventListener('input',plzCheck);plzIn.addEventListener('blur',plzCheck);}
+  kmShow();
   function calc(){
     var size=form.querySelector('input[name=groesse]:checked');
     var term=form.querySelector('input[name=termin]:checked');
     var html='',total=0;
     if(size){total+=+size.dataset.p;html+='<div class="ln"><span style="color:#fff">Nordmanntanne '+size.dataset.n+'</span><span style="color:#fff">'+size.dataset.p+' €</span></div>';}
     form.querySelectorAll('input[type=checkbox][data-p]:checked').forEach(function(e){total+=+e.dataset.p;html+='<div class="ln"><span>'+e.dataset.n+'</span><span>+'+e.dataset.p+' €</span></div>';});
+    var kf=KM.fee();if(kf){total+=kf;html+='<div class="ln"><span>Anfahrt ca. '+KM.km()+' km</span><span>+'+kf+' €</span></div>';}
     total+=LIEF;html+='<div class="ln"><span>Lieferung bis ins Wohnzimmer'+(term?' · '+term.value:'')+'</span><span>'+LIEF+' €</span></div>';
     document.getElementById('lines').innerHTML=html;
     document.getElementById('total').textContent=total+' €';
@@ -478,6 +521,7 @@ html{scroll-behavior:smooth}
     if(g)m.push('🌲 Nordmanntanne '+g.dataset.n+' ('+g.dataset.p+' €)');
     m.push('🚚 Lieferung bis ins Wohnzimmer (19 €)');
     m.push('➕ Extras: '+(ex.length?ex.join(', '):'keine'));
+    m.push('📍 Entfernung: '+document.getElementById('entfernung').value);
     if(t)m.push('📅 Termin: '+t.value+(t.id==='t-woche'&&v('wunschtermin')?', Wunsch: '+v('wunschtermin'):''));
     var st=form.querySelector('input[name=staender]:checked');
     if(st){m.push('🪵 Ständer: '+st.value);
