@@ -210,7 +210,7 @@ html{scroll-behavior:smooth}
 /* Wer liefert */
 .wer{background:var(--bg2)}
 .wer .wrap{display:flex;flex-wrap:wrap;gap:40px;align-items:center}
-.wer img{flex:1 1 340px;max-width:440px;width:100%;border-radius:24px;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+.wer figure{flex:1 1 340px;max-width:440px;margin:0;display:flex;flex-direction:column;gap:8px}.wer img{width:100%;height:auto;border-radius:24px;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}.wer figcaption{font-size:13px;color:var(--mut)}
 .wer .txt{flex:1 1 340px}.wer p{color:var(--mut);font-size:18px;line-height:1.6;margin:0 0 14px}
 .wer ul{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-direction:column;gap:10px;font-weight:600}
 .wer li::before{content:"✓";color:var(--g);margin-right:10px;font-weight:800}
@@ -387,10 +387,10 @@ html{scroll-behavior:smooth}
 </div></section>
 
 <section class="wer"><div class="wrap">
-<img class="rv" src="media/frederic.webp" alt="Frederic Bochmann neben eingenetzten Nordmanntannen am Sprinter" loading="lazy">
+<figure class="rv"><img src="media/frederic-sprinter.webp" alt="Frederic Bochmann lächelt aus dem Fahrerfenster seines Sprinters" loading="lazy" width="960" height="1200"><figcaption>Foto: Holger Weiß / Freie Presse</figcaption></figure>
 <div class="txt">
 <h2 class="rv">Wer bringt dir den Baum?</h2>
-<p class="rv d1">Ich bin Frederic Bochmann von Bochmann Dienstleistungen, ein kleiner Betrieb aus Zwickau. Du schreibst nicht mit einem Callcenter, sondern direkt mit mir per WhatsApp. Die Freie Presse hat am 4. Dezember über uns berichtet.</p>
+<p class="rv d1">Ich bin Frederic Bochmann von Bochmann Dienstleistungen, ein kleiner Betrieb aus Zwickau. Du schreibst nicht mit einem Callcenter, sondern direkt mit mir per WhatsApp. Die <a href="https://www.freiepresse.de/zwickau/zwickau/zwickau-weihnachtsbaumlieferung-ins-wohnzimmer-artikel14506940" target="_blank" rel="noopener">Freie Presse hat am 4. Dezember über uns berichtet</a>.</p>
 <ul class="rv d2"><li>Reservieren kostet nichts</li><li>Bezahlt wird erst, wenn dein Termin steht</li><li>Persönlich erreichbar: 0152 54190819</li></ul>
 </div>
 </div></section>
