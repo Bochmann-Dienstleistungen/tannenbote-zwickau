@@ -81,51 +81,6 @@ h2{margin:0 0 28px;font-weight:700;font-size:clamp(28px,4vw,44px)}
 .km-plz{margin:0;font-size:14px;padding:10px 12px;border-radius:12px;background:#FFF4E5;color:#7A3E0F}
 .km-plz button{font:inherit;font-weight:700;color:var(--cta);background:none;border:0;padding:0;margin-left:6px;text-decoration:underline;cursor:pointer;min-height:24px}
 @media (max-width:600px){.km{padding:16px}.km-h{font-size:18px}}
-/* Baum-Begleiter */
-.ord-grid{display:block}
-.tb-stage{display:none}
-.tb-stage .tb-art{aspect-ratio:4/5;border-radius:22px;overflow:hidden;border:2px solid var(--line);background:#F7F3EA}
-.tb-stage .tb-art svg,.tb-mini .tb-art svg{width:100%;height:100%;display:block}
-.tb-stage .tb-say{margin:12px 2px 0;font-size:14px;line-height:1.45;color:var(--mut);min-height:42px}
-@media (min-width:1180px){.ord-grid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:32px;align-items:start}.tb-stage{display:block;position:sticky;top:96px;margin-top:44px}}
-.tb-mini{display:none}
-@media (max-width:1179px){.tb-mini{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:44;align-items:center;gap:12px;padding:6px 16px 6px 6px;border-radius:18px;background:var(--g);color:#fff;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);transform:translateY(160%);transition:transform .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-  .tb-mini.on{transform:none}
-  .tb-mini .tb-art{flex:0 0 54px;height:64px;border-radius:12px;background:#F7F3EA;overflow:hidden}
-  .tb-mini .tb-say{flex:1;min-width:0;font-size:13px;line-height:1.35;color:#D5E4D9;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .tb-mini .tb-tot{font-family:'Bricolage Grotesque',sans-serif;font-size:22px;white-space:nowrap}
-  .order .wrap{padding-bottom:96px}}
-.tb-tree{transform-box:fill-box;transform-origin:50% 100%;transition:transform .8s cubic-bezier(.34,1.56,.64,1)}
-.tb-tilt{transform-box:fill-box;transform-origin:50% 100%;transition:transform .6s cubic-bezier(.34,1.4,.64,1)}
-.tb-tilt.tb-lean{transform:rotate(-3deg)}
-.tb-tilt.tb-float{transform:translateY(-6px)}
-.tb-sway{transform-box:fill-box;transform-origin:50% 100%;animation:tbSway 6s ease-in-out infinite}
-.tb-star{transform-box:fill-box;transform-origin:center;animation:tbTwinkle 3.2s ease-in-out infinite}
-.tb-sn,.tb-so,.tb-saw,.tb-q,.tb-lvl,.tb-shadow{opacity:0;transition:opacity .35s}
-.tb-sn.tb-on,.tb-so.tb-on,.tb-saw.tb-on,.tb-q.tb-on,.tb-lvl.tb-on,.tb-shadow.tb-on{opacity:1}
-.tb-tag{transform-box:fill-box;transform-origin:15% 0;opacity:0;transform:rotate(-40deg) scale(.6);transition:opacity .3s,transform .7s cubic-bezier(.34,1.7,.64,1)}
-.tb-tag.tb-on{opacity:1;transform:none}
-.tb-spk{opacity:0}.tb-spk path{transform-box:fill-box;transform-origin:center}
-.tb-spk.tb-go{animation:tbSpk 1.1s ease-out 1}
-.tb-tilt.tb-wob{animation:tbWob .8s ease-in-out 3}
-.tb-tilt.tb-hop{animation:tbHop .9s cubic-bezier(.3,0,.3,1) 3}
-.tb-tilt.tb-boing{animation:tbBoing .7s cubic-bezier(.34,1.56,.64,1) 1}
-.tb-van{transition:transform 1s cubic-bezier(.45,0,.2,1)}
-.tb-van .tb-puffs{opacity:0}.tb-van.tb-drive .tb-puffs{opacity:1}.tb-van.tb-drive .tb-puffs circle{transform-box:fill-box;transform-origin:center;animation:tbPuff .6s ease-out infinite}
-.tb-van.tb-drive .tb-puffs circle+circle{animation-delay:.3s}
-.tb-wh{transform-box:fill-box;transform-origin:center}.tb-van.tb-drive .tb-wh{animation:tbSpin .4s linear infinite}
-.tb-van.tb-drive .tb-body{animation:tbBump .25s ease-in-out infinite}
-.tb-flake{animation:tbFall linear infinite}
-@keyframes tbSway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
-@keyframes tbTwinkle{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.12);opacity:.85}}
-@keyframes tbWob{0%,100%{transform:rotate(-3deg)}25%{transform:rotate(5deg)}75%{transform:rotate(-7deg)}}
-@keyframes tbHop{0%,100%{transform:translateY(-6px) scaleY(1)}12%{transform:translateY(0) scaleY(.94)}45%{transform:translateY(-22px) scaleY(1.03)}}
-@keyframes tbBoing{0%{transform:scaleY(.92)}50%{transform:scaleY(1.04)}100%{transform:scaleY(1)}}
-@keyframes tbSpk{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
-@keyframes tbPuff{0%{opacity:.8;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(-22px,-8px) scale(1.6)}}
-@keyframes tbSpin{to{transform:rotate(360deg)}}
-@keyframes tbBump{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
-@keyframes tbFall{to{transform:translateY(300px)}}
 .opt input:disabled{cursor:not-allowed}.opt input:disabled+.box{opacity:.5}
 .btn:focus-visible,.cb button:focus-visible,.f input:focus-visible{outline:3px solid var(--cta);outline-offset:2px}
 .faq{max-width:820px}.faq div{border-bottom:1px solid #E3E8E2;padding:0 0 20px;margin-bottom:20px}.faq h3{margin:0 0 6px;font-size:18px}.faq p{margin:0;color:var(--mut);line-height:1.6}
@@ -326,8 +281,6 @@ html{scroll-behavior:smooth}
 <p style="margin:0;color:var(--mut);font-size:17px">Du zahlst den Baum plus 19 € Lieferung bis in die Wohnung, egal welche Etage. Pro Tag haben wir nur begrenzt Termine.</p>
 <p class="waq">Lieber per WhatsApp? Wähl unten deinen Baum aus und tipp am Ende auf <b>„Per WhatsApp senden“</b>. Die Nachricht ist dann schon fertig geschrieben.</p>
 
-<div class="ord-grid">
-<div class="tb-stage" aria-hidden="true"><div class="tb-art"></div><p class="tb-say"></p></div>
 <form name="reservierung" method="POST" action="https://formspree.io/f/mlgpooqw" id="form" novalidate>
 <input type="hidden" name="_subject" value="🎄 Tannenbote – neue Reservierung">
 <p hidden><label>Nicht ausfüllen <input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
@@ -398,8 +351,6 @@ html{scroll-behavior:smooth}
 </aside>
 </div>
 </form>
-</div>
-<div class="tb-mini" aria-hidden="true"><div class="tb-art"></div><p class="tb-say"></p><b class="tb-tot"></b></div>
 </div></section>
 
 <section class="vids"><div class="wrap">
@@ -634,93 +585,6 @@ html{scroll-behavior:smooth}
       .catch(function(){btn.disabled=false;btn.textContent='Liefertermin reservieren';err.style.display='block';});
   });
 })();
-</script>
-<script>
-/* Tannenbote · Baum-Begleiter: reagiert auf Größe, Extras, Entfernung, Ständer. Nur Deko (aria-hidden), Texte stehen auch im Formular. */
-(function(){
-  var form=document.getElementById('form');if(!form)return;
-  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function art(mini){
-    var vb=mini?'52 92 196 290':'0 0 400 500';
-    var s='<svg viewBox="'+vb+'" aria-hidden="true" focusable="false">';
-    if(!mini){
-      s+='<rect width="400" height="500" fill="#F7F3EA"/><rect y="372" width="400" height="128" fill="#E9DFCB"/><line x1="0" y1="372" x2="400" y2="372" stroke="#D3DCD5" stroke-width="2"/>'
-       +'<clipPath id="tbWin"><rect x="292" y="70" width="84" height="122" rx="8"/></clipPath><rect x="292" y="70" width="84" height="122" rx="8" fill="#D6E7F1"/><g class="tb-flakes" clip-path="url(#tbWin)"></g><rect x="292" y="70" width="84" height="122" rx="8" fill="none" stroke="#C9D4CC" stroke-width="3"/><line x1="334" y1="70" x2="334" y2="192" stroke="#C9D4CC" stroke-width="3"/><line x1="292" y1="131" x2="376" y2="131" stroke="#C9D4CC" stroke-width="3"/>'
-       +'<line x1="16" y1="54" x2="384" y2="54" stroke="#7d8b82" stroke-width="1.5" stroke-dasharray="6 6" opacity=".5"/><text x="18" y="46" font-size="12" fill="#5d6b61" font-family="Inter,sans-serif">Decke ca. 2,60 m</text>'
-       +'<g class="tb-ruler"><line class="tb-rl" x1="266" y1="360" x2="266" y2="150" stroke="#B4521F" stroke-width="2"/><line x1="260" y1="360" x2="272" y2="360" stroke="#B4521F" stroke-width="2"/><line class="tb-rt" x1="260" y1="150" x2="272" y2="150" stroke="#B4521F" stroke-width="2"/><rect class="tb-rb" x="226" y="120" width="80" height="22" rx="11" fill="#B4521F"/><text class="tb-rx" x="266" y="135" font-size="12" font-weight="700" fill="#fff" text-anchor="middle" font-family="Inter,sans-serif">1,75–2,00 m</text></g>';
-    }
-    s+='<g class="tb-tilt"><g class="tb-tree"><g class="tb-sway">'
-     +'<rect x="138" y="300" width="20" height="40" rx="3" fill="#7A4A2B"/>'
-     +'<polygon points="148,120 92,212 204,212" fill="#2F7A4A"/><polygon points="148,165 78,262 218,262" fill="#3F9A5E"/><polygon points="148,210 64,312 232,312" fill="#2F7A4A"/>'
-     +'<path d="M96 205 q52 22 104 0" stroke="#F3D27A" stroke-width="3" fill="none" stroke-dasharray="1 9" stroke-linecap="round"/><path d="M84 255 q64 26 128 0" stroke="#F3D27A" stroke-width="3" fill="none" stroke-dasharray="1 9" stroke-linecap="round"/>'
-     +'<circle cx="116" cy="238" r="7" fill="#C2362B"/><circle cx="182" cy="226" r="6" fill="#E8B83A"/><circle cx="150" cy="282" r="7" fill="#E8B83A"/><circle cx="104" cy="296" r="6" fill="#C2362B"/><circle cx="198" cy="292" r="6" fill="#C2362B"/>'
-     +'<polygon class="tb-star" points="148,98 154,113 170,113 157,122 162,137 148,128 134,137 139,122 126,113 142,113" fill="#E8B83A"/>'
-     +'<g class="tb-tag"><line x1="196" y1="236" x2="210" y2="260" stroke="#5d6b61" stroke-width="1.5"/><rect x="180" y="258" width="64" height="34" rx="6" fill="#fff" stroke="#B4521F" stroke-width="2"/><text x="212" y="273" font-size="10" font-weight="700" text-anchor="middle" fill="#B4521F" font-family="Inter,sans-serif">ABHOLUNG</text><text x="212" y="286" font-size="10" text-anchor="middle" fill="#102017" font-family="Inter,sans-serif">7. Januar</text></g>'
-     +'</g></g>'
-     +'<g class="tb-sn"><path d="M118 340 h60 l8 26 h-76 z" fill="#1F4D33"/><rect x="108" y="362" width="80" height="10" rx="4" fill="#173D29"/><circle cx="126" cy="350" r="3" fill="#CFE3D6"/><circle cx="170" cy="350" r="3" fill="#CFE3D6"/></g>'
-     +'<g class="tb-so"><path d="M124 342 h46 l10 24 h-62 z" fill="#8A4B25"/><rect x="114" y="362" width="66" height="10" rx="3" fill="#6B391C"/><path d="M140 346 l6 8 -4 6 6 8" stroke="#3A1D0C" stroke-width="2" fill="none"/><circle cx="130" cy="352" r="2.5" fill="#D29A6A"/><circle cx="166" cy="356" r="2.5" fill="#D29A6A"/></g>'
-     +'</g>'
-     +'<g class="tb-shadow"><ellipse cx="148" cy="374" rx="46" ry="5" fill="#000" opacity=".12"/></g>'
-     +'<g class="tb-q"><circle cx="232" cy="236" r="19" fill="#fff" stroke="#D3DCD5" stroke-width="2"/><text x="232" y="244" font-size="22" font-weight="800" text-anchor="middle" fill="#B4521F" font-family="Bricolage Grotesque,sans-serif">?</text></g>'
-     +'<g class="tb-saw"><rect x="196" y="350" width="44" height="10" rx="2" fill="#B9C2BD"/><path d="M196 360 l4 5 4 -5 4 5 4 -5 4 5 4 -5 4 5 4 -5 4 5 4 -5" stroke="#8D9892" stroke-width="2" fill="none"/><rect x="238" y="346" width="16" height="18" rx="4" fill="#B4521F"/></g>'
-     +'<g class="tb-lvl"><rect x="56" y="350" width="40" height="10" rx="3" fill="#E8B83A"/><circle cx="76" cy="355" r="3" fill="#2F7A4A"/></g>'
-     +'<g class="tb-spk"><path d="M60 300 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#E8B83A"/><path d="M226 196 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z" fill="#E8B83A"/></g>';
-    if(!mini){
-      s+='<rect y="430" width="400" height="44" fill="#56635B"/><line x1="0" y1="452" x2="400" y2="452" stroke="#E9EEE9" stroke-width="2" stroke-dasharray="14 12"/>'
-       +'<g font-family="Inter,sans-serif" font-size="10" fill="#5d6b61" text-anchor="middle"><text x="34" y="424">Zwickau</text><text x="132" y="424">15</text><text x="176" y="424">22</text><text x="224" y="424">30</text><text x="286" y="424">40</text><text x="372" y="424">50 km</text></g>'
-       +'<g class="tb-van"><g class="tb-body"><g class="tb-puffs"><circle cx="4" cy="462" r="5" fill="#CFD6D1"/><circle cx="4" cy="462" r="4" fill="#CFD6D1"/></g><rect x="10" y="436" width="48" height="24" rx="4" fill="#F4F6F5" stroke="#9AA59F"/><path d="M58 442 h10 l8 10 v8 h-18z" fill="#F4F6F5" stroke="#9AA59F"/><rect x="14" y="440" width="28" height="12" rx="2" fill="#17442B"/><polygon points="28,441 22,451 34,451" fill="#9FD3AE"/></g><g class="tb-wh"><circle cx="22" cy="462" r="6" fill="#222"/><line x1="22" y1="457" x2="22" y2="467" stroke="#888" stroke-width="1.5"/></g><g class="tb-wh"><circle cx="62" cy="462" r="6" fill="#222"/><line x1="62" y1="457" x2="62" y2="467" stroke="#888" stroke-width="1.5"/></g></g>';
-    }
-    return s+'</svg>';
-  }
-  var stage=document.querySelector('.tb-stage .tb-art'),mini=document.querySelector('.tb-mini .tb-art');
-  if(stage)stage.innerHTML=art(false);if(mini)mini.innerHTML=art(true);
-  // Schnee im Fenster (nur große Bühne)
-  var fl=document.querySelector('.tb-stage .tb-flakes');
-  if(fl&&!RM){var ns='http://www.w3.org/2000/svg';for(var i=0;i<12;i++){var c=document.createElementNS(ns,'circle');c.setAttribute('cx',296+Math.random()*76);c.setAttribute('cy',-80+Math.random()*30);c.setAttribute('r',1.2+Math.random()*1.5);c.setAttribute('fill','#fff');c.setAttribute('class','tb-flake');c.style.animationDuration=(7+Math.random()*5)+'s';c.style.animationDelay=(-Math.random()*10)+'s';fl.appendChild(c);}}
-  var roots=[].slice.call(document.querySelectorAll('.tb-stage,.tb-mini'));
-  function all(sel){var r=[];roots.forEach(function(x){r=r.concat([].slice.call(x.querySelectorAll(sel)));});return r;}
-  function show(sel,on){all(sel).forEach(function(e){e.classList.toggle('tb-on',!!on);});}
-  function play(cls,ms){all('.tb-tilt').forEach(function(e){e.classList.remove('tb-wob','tb-hop','tb-boing');e.getBoundingClientRect();e.classList.add(cls);clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove(cls);},ms);});}
-  var SZ={'1,50–1,75 m':[.8,'Kompakt und dicht gewachsen.'],'1,75–2,00 m':[1,'Der Klassiker, passt fast überall.'],'2,00–2,50 m':[1.18,'Großes Kino für hohe Decken.']};
-  var say=[].slice.call(document.querySelectorAll('.tb-say')),last={};
-  function msg(t){say.forEach(function(e){e.textContent=t;});}
-  function kmFee(k){return k<=15?0:k<=22?5:k<=30?10:k<=40?20:30;}
-  function state(){var g=form.querySelector('input[name=groesse]:checked'),st=form.querySelector('input[name=staender]:checked'),km=document.getElementById('km');
-    return {g:g?g.dataset.n:'1,75–2,00 m',st:st?st.value:'',su:!!(form.querySelector('input[name=aufstellen]')||{}).checked,pk:!!(form.querySelector('input[name=abholung]')||{}).checked,km:km?+km.value:0};}
-  function render(src){
-    var s=state(),k=(SZ[s.g]||SZ['1,75–2,00 m'])[0];
-    all('.tb-tree').forEach(function(e){e.style.transform='scale('+k+')';});
-    var top=360-(360-112)*k;
-    all('.tb-rt').forEach(function(e){e.setAttribute('y1',top);e.setAttribute('y2',top);});all('.tb-rl').forEach(function(e){e.setAttribute('y2',top);});
-    all('.tb-rb').forEach(function(e){e.setAttribute('y',top-30);});all('.tb-rx').forEach(function(e){e.setAttribute('y',top-15);e.textContent=s.g;});
-    var old=s.st==='klein oder alt',none=s.st==='habe keinen';
-    show('.tb-sn',!old&&!none);show('.tb-so',old);show('.tb-saw',old);show('.tb-q',none);show('.tb-lvl',s.su);show('.tb-tag',s.pk);show('.tb-shadow',!none);
-    all('.tb-tilt').forEach(function(e){e.classList.toggle('tb-lean',old&&!s.su);e.classList.toggle('tb-float',none);});
-    var vx=10+s.km*6.1;all('.tb-van').forEach(function(e){e.style.transform='translateX('+vx+'px)';});
-    if(!src)return;
-    if(src==='g'){play('tb-boing',700);msg((SZ[s.g]||[0,''])[1]);}
-    if(src==='st'){if(old){play('tb-wob',2400);msg('Oh, der wackelt. Wir bringen eine Säge mit und passen den Stamm an.');}else if(none){play('tb-hop',2700);msg('Kein Ständer? Kein Problem, wir bringen einen mit.');}else{play('tb-boing',700);msg('Steht wie eine Eins.');}}
-    if(src==='su'){if(s.su){all('.tb-spk').forEach(function(e){e.classList.remove('tb-go');e.getBoundingClientRect();e.classList.add('tb-go');});play('tb-boing',700);msg(old?'Gerade gerückt, auch im alten Ständer.':'Wir stellen ihn gerade für dich auf.');}else msg('Aufstellen machst du selbst.');}
-    if(src==='pk')msg(s.pk?'Notiert: Im Januar holen wir ihn wieder ab, ohne Nadeln im Treppenhaus.':'Abholung abgewählt.');
-    if(src==='km'){var f=kmFee(s.km);msg(s.km<=15?'Um die Ecke, Anfahrt inklusive.':'Ca. '+s.km+' km, Anfahrt +'+f+' €. Deckt nur Sprit und Fahrzeit.');
-      all('.tb-van').forEach(function(e){e.classList.add('tb-drive');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('tb-drive');},900);});}
-  }
-  form.addEventListener('change',function(e){var n=e.target.name;render(n==='groesse'?'g':n==='staender'?'st':n==='aufstellen'?'su':n==='abholung'?'pk':null);});
-  var kmI=document.getElementById('km');if(kmI)kmI.addEventListener('input',function(){render('km');});
-  render();msg('Wähl deinen Baum, ich zeig dir, wie er bei dir steht.');
-  // Handy-Leiste: nur im Formularbereich, nicht über der Summe, weg bei Tastatur
-  var bar=document.querySelector('.tb-mini'),order=document.getElementById('reservieren'),sum=document.querySelector('.sum'),inO=false,inS=false,typing=false;
-  function vis(){if(bar)bar.classList.toggle('on',inO&&!inS&&!typing);}
-  if(bar&&'IntersectionObserver' in window){
-    new IntersectionObserver(function(es){inO=es[0].isIntersecting;vis();},{rootMargin:'-30% 0px -10% 0px'}).observe(document.querySelector('#form .cards'));
-    new IntersectionObserver(function(es){inS=es[0].isIntersecting;vis();},{threshold:.05}).observe(sum);
-    form.addEventListener('focusin',function(e){if(/^(text|tel|email|number|search)$/.test(e.target.type)||e.target.tagName==='TEXTAREA'){typing=true;vis();}});
-    form.addEventListener('focusout',function(){typing=false;setTimeout(vis,150);});
-  }
-  var tot=document.getElementById('total'),mt=document.querySelector('.tb-mini .tb-tot');
-  if(tot&&mt){var sync=function(){mt.textContent=tot.textContent;};sync();new MutationObserver(sync).observe(tot,{childList:true,characterData:true,subtree:true});}
-})();
-
 </script>
 </body>
 </html>
