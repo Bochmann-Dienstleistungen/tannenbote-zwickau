@@ -81,6 +81,42 @@ h2{margin:0 0 28px;font-weight:700;font-size:clamp(28px,4vw,44px)}
 .km-plz{margin:0;font-size:14px;padding:10px 12px;border-radius:12px;background:#FFF4E5;color:#7A3E0F}
 .km-plz button{font:inherit;font-weight:700;color:var(--cta);background:none;border:0;padding:0;margin-left:6px;text-decoration:underline;cursor:pointer;min-height:24px}
 @media (max-width:600px){.km{padding:16px}.km-h{font-size:18px}}
+/* Formular-Layout + KI-Baumvorschau */
+.f-data{margin-top:36px}
+.sum{margin-top:24px}
+.sum-pic{position:relative;margin:0 auto;aspect-ratio:4/5;width:100%;max-width:360px;border-radius:14px;overflow:hidden;background:#2a3a2f}
+.sum-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .55s ease}
+.sum-pic .sp-b{opacity:0}
+.sum-pic figcaption{position:absolute;right:8px;bottom:6px;font-size:10.5px;color:rgba(255,255,255,.82);text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.sp-tags{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.sp-tag{font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--g);box-shadow:0 4px 14px -4px rgba(0,0,0,.35);opacity:0;transform:translateY(-6px) scale(.96);transition:opacity .35s,transform .45s cubic-bezier(.34,1.56,.64,1)}
+.sp-tag.on{opacity:1;transform:none}
+.sp-say{margin:-4px 0 0;font-size:14px;line-height:1.45;color:var(--lt);min-height:20px}
+.sp-mini{display:none}
+.f-legal{display:none}
+.ln span:last-child{white-space:nowrap}
+@media (min-width:1100px){
+  .f-wrap{grid-template-columns:minmax(0,1fr) 420px}
+  .sum{padding:22px;gap:12px}
+  .sum .sum-legal{display:none}
+  .f-legal{display:block;margin:16px 4px 0;font-size:14px;line-height:1.55;color:var(--mut)}
+  .sum-pic{max-width:376px}
+}
+
+@media (min-width:1100px){
+  .f-wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:32px;align-items:start}
+  .f-wrap .sum{position:sticky;top:84px;margin-top:44px}
+  .f-main .opt{flex-basis:180px}
+}
+@media (max-width:1099px){.f-wrap .sum{position:static}}
+@media (max-width:1099px){
+  .sp-mini{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:44;align-items:center;gap:12px;padding:6px 16px 6px 6px;border-radius:16px;background:var(--g);color:#fff;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);transform:translateY(160%);transition:transform .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+  .sp-mini.on{transform:none}
+  .sp-mini img{width:48px;height:60px;border-radius:10px;object-fit:cover;flex:0 0 48px;transition:opacity .3s}
+  .sp-mini .sp-say{flex:1;min-width:0;margin:0;font-size:13px;line-height:1.35;color:#D5E4D9;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:0}
+  .sp-mini .sp-tot{font-family:'Bricolage Grotesque',sans-serif;font-size:22px;white-space:nowrap}
+  .order .wrap{padding-bottom:96px}
+}
 .opt input:disabled{cursor:not-allowed}.opt input:disabled+.box{opacity:.5}
 .btn:focus-visible,.cb button:focus-visible,.f input:focus-visible{outline:3px solid var(--cta);outline-offset:2px}
 .faq{max-width:820px}.faq div{border-bottom:1px solid #E3E8E2;padding:0 0 20px;margin-bottom:20px}.faq h3{margin:0 0 6px;font-size:18px}.faq p{margin:0;color:var(--mut);line-height:1.6}
@@ -287,6 +323,7 @@ html{scroll-behavior:smooth}
 <input type="hidden" name="gesamtpreis" id="gesamtpreis">
 <input type="hidden" name="quelle" id="quelle">
 
+<div class="f-wrap"><div class="f-main">
 <div class="lbl" id="l-groesse">1 · Größe wählen</div>
 <div class="cards" role="radiogroup" aria-labelledby="l-groesse">
 <label class="opt"><input type="radio" name="groesse" value="1,50–1,75 m (39 €)" data-p="39" data-n="1,50–1,75 m" required><span class="box"><span class="s">Für kleinere Räume</span><span class="h">1,50–1,75 m</span><span class="s">Kompakt und dicht gewachsen.</span><span class="p">39 € <small style="font-size:14px;font-weight:500;color:var(--mut)">+ 19 € Lieferung</small></span></span></label>
@@ -296,8 +333,8 @@ html{scroll-behavior:smooth}
 
 <div class="lbl" id="l-extras">2 · Extras</div>
 <div class="cards" role="group" aria-labelledby="l-extras">
-<label class="opt"><input type="checkbox" name="aufstellen" value="ja (+10 €)" data-p="10" data-n="Aufstellen im Ständer"><span class="box"><span class="h" style="font-size:20px">Aufstellen im Ständer · +10 €</span><span class="s">Wir schneiden den Stamm frisch an, passen ihn an deinen Ständer an und stellen den Baum gerade auf.</span></span></label>
-<label class="opt"><input type="checkbox" name="abholung" value="ja (+19 €)" data-p="19" data-n="Abholung im Januar"><span class="box"><span class="h" style="font-size:20px">Abholung im Januar · +19 €</span><span class="s">Wir holen den Baum nach den Feiertagen aus der Wohnung ab.</span></span></label>
+<label class="opt"><input type="checkbox" name="aufstellen" value="ja (+10 €)" data-p="10" data-n="Aufstellen im Ständer"><span class="box"><span class="h" style="font-size:20px">Aufstellen im Ständer ·&nbsp;+10&nbsp;€</span><span class="s">Wir schneiden den Stamm frisch an, passen ihn an deinen Ständer an und stellen den Baum gerade auf.</span></span></label>
+<label class="opt"><input type="checkbox" name="abholung" value="ja (+19 €)" data-p="19" data-n="Abholung im Januar"><span class="box"><span class="h" style="font-size:20px">Abholung im Januar ·&nbsp;+19&nbsp;€</span><span class="s">Wir holen den Baum nach den Feiertagen aus der Wohnung ab.</span></span></label>
 </div>
 
 <div class="km" id="km-box">
@@ -327,8 +364,7 @@ html{scroll-behavior:smooth}
 </div>
 <label class="f" id="f-wunsch" hidden style="margin-top:12px">Wunschtag und Uhrzeit <span style="font-weight:400;color:var(--mut)">(optional, wir stimmen es per WhatsApp ab)</span><input name="wunschtermin" maxlength="80" placeholder="z. B. Mi 9.12. ab 17 Uhr oder Do vormittags"></label>
 
-<div class="grid2">
-<div class="card">
+<div class="card f-data">
 <div class="lbl">4 · Deine Daten</div>
 <div class="row" style="align-items:stretch">
 <label class="f"><span>Name <i class="req">*</i></span><input name="name" autocomplete="name" required minlength="2" maxlength="80" placeholder="Dein Name"></label>
@@ -338,19 +374,24 @@ html{scroll-behavior:smooth}
 <label class="f">Straße &amp; Etage <span style="font-weight:400;color:var(--mut)">(optional – klären wir sonst per WhatsApp)</span><input name="hinweise" autocomplete="street-address" maxlength="200" placeholder="z. B. Hauptstr. 12, 3. OG, kein Aufzug"></label>
 <p style="margin:0;font-size:14px;line-height:1.5;color:var(--mut)">Wir nutzen deine Angaben nur für diese Reservierung und melden uns per WhatsApp. Mehr dazu in der <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
 </div>
+<p class="f-legal">Du zahlst noch nichts. Den Zahlungslink (PayPal oder Überweisung) bekommst du per WhatsApp – fest gebucht ist dein Termin, sobald die Zahlung da ist. Alle Preise sind Endpreise, gemäß § 19 UStG ohne Umsatzsteuer. Es gilt unsere <a href="widerruf.html" target="_blank" rel="noopener">Widerrufsbelehrung</a>.</p>
+</div>
 <aside class="sum">
 <div class="lbl">Deine Reservierung</div>
+<figure class="sum-pic" aria-hidden="true"><img class="sp-a" src="media/baum/m-neu.webp" alt="" width="720" height="900"><img class="sp-b" src="media/baum/m-neu.webp" alt="" width="720" height="900"><span class="sp-tags"><span class="sp-tag sp-su">✓ Wir stellen ihn auf</span><span class="sp-tag sp-pk">✓ Abholung im Januar</span></span><figcaption>Beispielbild, KI-generiert</figcaption></figure>
+<p class="sp-say" aria-live="polite"></p>
 <div id="lines"></div>
 <div class="tot"><span>Gesamt</span><b id="total">64 €</b></div>
 <button class="btn btn-c" type="submit" id="send">Liefertermin reservieren</button>
 <button class="btn btn-wa" type="button" id="wa-send"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.2Z"/></svg>Per WhatsApp senden</button>
 <p class="small" style="margin-top:-4px">WhatsApp öffnet sich mit deiner Auswahl als fertige Nachricht. Du musst nur noch auf Senden tippen.</p>
-<p class="small">Du zahlst noch nichts. Den Zahlungslink (PayPal oder Überweisung) bekommst du per WhatsApp – fest gebucht ist dein Termin, sobald die Zahlung da ist. Alle Preise sind Endpreise, gemäß § 19 UStG ohne Umsatzsteuer. Es gilt unsere <a href="widerruf.html" target="_blank" rel="noopener" style="color:#D5E4D9">Widerrufsbelehrung</a>.</p>
+<p class="small sum-legal">Du zahlst noch nichts. Den Zahlungslink (PayPal oder Überweisung) bekommst du per WhatsApp – fest gebucht ist dein Termin, sobald die Zahlung da ist. Alle Preise sind Endpreise, gemäß § 19 UStG ohne Umsatzsteuer. Es gilt unsere <a href="widerruf.html" target="_blank" rel="noopener" style="color:#D5E4D9">Widerrufsbelehrung</a>.</p>
 <div class="err" id="err" role="alert">Das hat leider nicht geklappt. Bitte versuch es gleich noch mal oder schreib uns per <a href="https://wa.me/4915254190819?text=Hallo%20Tannenbote%21%20Ich%20m%C3%B6chte%20gern%20einen%20Baum%20reservieren.%20Wunschtermin%3A%20" target="_blank" rel="noopener">WhatsApp</a>.</div>
 <div class="ok" id="ok" role="status" tabindex="-1"><b>Dein Termin ist reserviert!</b><p style="margin:6px 0 0;color:var(--lt);line-height:1.5">Wir melden uns innerhalb von 24 Stunden per WhatsApp mit dem Zahlungslink.</p></div>
 </aside>
 </div>
 </form>
+<div class="sp-mini" aria-hidden="true"><img src="media/baum/m-neu-t.webp" alt="" width="48" height="60"><p class="sp-say"></p><b class="sp-tot"></b></div>
 </div></section>
 
 <section class="vids"><div class="wrap">
@@ -584,6 +625,50 @@ html{scroll-behavior:smooth}
         btn.style.display='none';var ok=document.getElementById('ok');ok.style.display='block';ok.focus();})
       .catch(function(){btn.disabled=false;btn.textContent='Liefertermin reservieren';err.style.display='block';});
   });
+})();
+</script>
+<script>
+/* KI-Baumvorschau: zeigt passend zu Größe + Ständer das Beispielbild, Schilder für Extras, Handy-Leiste */
+(function(){
+  var form=document.getElementById('form');if(!form)return;
+  var pic=document.querySelector('.sum-pic'),A=pic.querySelector('.sp-a'),B=pic.querySelector('.sp-b'),front=A;
+  var mini=document.querySelector('.sp-mini'),mImg=mini&&mini.querySelector('img');
+  var SZ={'1,50–1,75 m':'s','1,75–2,00 m':'m','2,00–2,50 m':'l'};
+  var ST={'passt':'neu','klein oder alt':'alt','habe keinen':'kein'};
+  var says=[].slice.call(document.querySelectorAll('.sp-say'));
+  function say(t){says.forEach(function(e){e.textContent=t;});}
+  function key(){var g=form.querySelector('input[name=groesse]:checked'),st=form.querySelector('input[name=staender]:checked');return (g&&SZ[g.dataset.n]||'m')+'-'+(st&&ST[st.value]||'neu');}
+  var cur='m-neu';
+  function show(k){if(k===cur)return;cur=k;var src='media/baum/'+k+'.webp';
+    var im=new Image();im.onload=function(){if(k!==cur)return;var back=front===A?B:A;back.src=src;back.style.opacity=1;front.style.opacity=0;front=back;};im.src=src;
+    if(mImg)mImg.src='media/baum/'+k+'-t.webp';}
+  function tags(){var su=form.querySelector('input[name=aufstellen]'),pk=form.querySelector('input[name=abholung]');
+    pic.querySelector('.sp-su').classList.toggle('on',!!(su&&su.checked));pic.querySelector('.sp-pk').classList.toggle('on',!!(pk&&pk.checked));}
+  var MSG={g:{'s':'Kompakt und dicht, perfekt für kleinere Räume.','m':'Der Klassiker, passt in die meisten Wohnzimmer.','l':'Großes Kino für hohe Decken.'},
+    st:{'neu':'Dein Ständer passt, der Baum steht stabil.','alt':'Alter Ständer? Wir bringen eine Säge mit und passen den Stamm an.','kein':'Kein Ständer? Kein Problem, wir bringen einen mit.'}};
+  form.addEventListener('change',function(e){var n=e.target.name,k=key();show(k);tags();
+    if(n==='groesse')say(MSG.g[k[0]]);else if(n==='staender')say(MSG.st[k.split('-')[1]]);
+    else if(n==='aufstellen')say(e.target.checked?'Wir stellen ihn gerade in deinen Ständer.':'Aufstellen machst du selbst.');
+    else if(n==='abholung')say(e.target.checked?'Im Januar holen wir ihn wieder ab, ohne Nadeln im Treppenhaus.':'Abholung abgewählt.');});
+  var km=document.getElementById('km');
+  if(km)km.addEventListener('input',function(){var v=+km.value,f=v<=15?0:v<=22?5:v<=30?10:v<=40?20:30;say(v<=15?'Um die Ecke, Anfahrt inklusive.':'Ca. '+v+' km, Anfahrt +'+f+' €. Deckt nur Sprit und Fahrzeit.');});
+  show(key());tags();say('Wähl Größe und Ständer, dann siehst du hier deinen Baum.');
+  // Bilder vorladen, sobald das Formular in Sicht kommt
+  var pre=false;function preload(){if(pre)return;pre=true;['s','m','l'].forEach(function(a){['neu','alt','kein'].forEach(function(b){var i=new Image();i.src='media/baum/'+a+'-'+b+'.webp';});});}
+  // Bildhöhe auf dem Desktop so begrenzen, dass Preis und Knopf sichtbar bleiben
+  var sum=document.querySelector('.sum');
+  function fit(){if(innerWidth<1100){pic.style.maxWidth='';return;}pic.style.maxWidth='';var over=sum.offsetHeight-(innerHeight-100);if(over>0){var h=pic.offsetHeight-over;pic.style.maxWidth=Math.max(180,h*0.8)+'px';}}
+  addEventListener('resize',fit);setTimeout(fit,300);
+  // Handy-Leiste
+  var inO=false,inS=false,typing=false;function vis(){if(mini)mini.classList.toggle('on',inO&&!inS&&!typing);}
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){inO=es[0].isIntersecting;if(inO)preload();vis();},{rootMargin:'-30% 0px -10% 0px'}).observe(form.querySelector('.cards'));
+    new IntersectionObserver(function(es){inS=es[0].isIntersecting;vis();},{threshold:.05}).observe(sum);
+    form.addEventListener('focusin',function(e){if(/^(text|tel|email|number|search)$/.test(e.target.type)){typing=true;vis();}});
+    form.addEventListener('focusout',function(){typing=false;setTimeout(vis,150);});
+  } else preload();
+  var tot=document.getElementById('total'),mt=mini&&mini.querySelector('.sp-tot');
+  if(tot&&mt){var sync=function(){mt.textContent=tot.textContent;};sync();new MutationObserver(sync).observe(tot,{childList:true,characterData:true,subtree:true});}
 })();
 </script>
 </body>
